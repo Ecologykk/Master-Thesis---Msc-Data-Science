@@ -1312,20 +1312,19 @@
   /* ---- WHAT 2: why BERT collapsed ---- */
   slides.push({
     id: 'v2-collapse', number: 10, title: 'Why BERT Collapsed', layout: 'custom',
-    steps: [{ cue: 'Intuition, action, result, lesson' }],
+    steps: [{ cue: 'Intuition, action, result' }],
     notes: '',
     sources: [],
     footnote: 'Dissertation · §4.3.4 (hyperparameters) · §5.1.2 and §5.1.3 (train, validation and test performance) · §6.1.1',
     html: function () {
-      var lb = box({ x: 80, y: 20, w: 1760, h: 56, style: 'font-size:38px;font-weight:700;color:' + SLATE }, 'My most likely explanation');
+      var lb = box({ x: 80, y: 70, w: 1760, h: 56, style: 'font-size:38px;font-weight:700;color:' + SLATE }, 'My most likely explanation');
       var cs = [['Intuition', 'little data:<br>risk of overfitting', '#f6e0d6', MAROON], ['Action, by hand', 'strong<br>regularisation', '#f6e0d6', MAROON], ['Result', 'underfitting', MAROON, '#fff']];
       cs.forEach(function (c, i) {
-        lb += box({ x: 80 + i * 620, y: 120, w: 520, h: 240, style: 'background:' + c[2] + ';border:4px solid ' + MAROON + ';border-radius:30px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:10px 20px;color:' + c[3] },
+        lb += box({ x: 80 + i * 620, y: 180, w: 520, h: 240, style: 'background:' + c[2] + ';border:4px solid ' + MAROON + ';border-radius:30px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:10px 20px;color:' + c[3] },
           '<div style="font-size:28px;font-weight:600">' + c[0] + '</div><div style="font-size:' + (i === 2 ? 52 : 36) + 'px;font-weight:700;margin-top:14px;line-height:1.2">' + c[1] + '</div>');
       });
-      lb += svg(arrow(612, 240, 688, 240, { w: 10 }) + arrow(1232, 240, 1308, 240, { w: 10 }));
-      lb += chip(200, 400, 1520, 100, '#fff', SLATE, '<div><b>Evidence (example):</b> DV MCC 0.000 even on its own training data</div>', 36, 'border:4px solid ' + SLATE + ';border-radius:30px');
-      lb += chip(200, 530, 1520, 120, '#d8eadd', INK, '<div><b>Lesson:</b> first check (if) the model learns the training data</div>', 38, 'border:4px solid #2f8a4c;border-radius:30px');
+      lb += svg(arrow(612, 300, 688, 300, { w: 10 }) + arrow(1232, 300, 1308, 300, { w: 10 }));
+      lb += chip(200, 490, 1520, 110, '#fff', SLATE, '<div><b>Evidence (example):</b> DV MCC 0.000 even on its own training data</div>', 36, 'border:4px solid ' + SLATE + ';border-radius:30px');
       return lb;
     }
   });
@@ -1376,7 +1375,7 @@
         svg(scale) +
         chip(80, 380, 860, 140, '#fbd9cc', INK, '<div>Strongest sentence: <b>+0.57 points</b><br>median sentence: +0.08</div>', 36, 'border:4px solid #c3542b;border-radius:30px') +
         chip(980, 380, 860, 140, '#f5d9d5', INK, '<div>No sentence drives the prediction<br><span style="font-weight:500;font-size:28px">mostly procedural boilerplate</span></div>', 36, 'border:4px solid #a8322a;border-radius:30px') +
-        chip(80, 560, 1760, 130, '#fff', SLATE, '<div><b>Not rated by judges:</b> time and resource limits, and attributions this small<br>and spread out give a judge nothing meaningful to assess</div>', 32, 'border:4px solid ' + SLATE + ';border-radius:30px');
+        chip(80, 560, 1760, 130, '#fff', SLATE, '<div>Explainability not tested by judges due to time and resource constraints</div>', 32, 'border:4px solid ' + SLATE + ';border-radius:30px');
     }
   });
 
